@@ -1,6 +1,6 @@
 const navigation = [
-  { label: 'Dashboard', icon: '▦', current: true },
-  { label: 'Opportunities', icon: '◇' },
+  { label: 'Dashboard', icon: '▦', href: '#dashboard' },
+  { label: 'Opportunities', icon: '◇', href: '#opportunities' },
   { label: 'Workflows', icon: '↗' },
   { label: 'Resumes', icon: '▤' },
   { label: 'Audit Trail', icon: '◷' },
@@ -27,11 +27,10 @@ export function Sidebar() {
         <ul className="flex flex-wrap gap-1 lg:flex-col">
           {navigation.map((item) => (
             <li key={item.label}>
-              {item.current ? (
+              {'href' in item ? (
                 <a
-                  href="#dashboard"
-                  aria-current="page"
-                  className="flex items-center gap-3 rounded-lg bg-indigo-500/15 px-3 py-2.5 text-sm font-medium text-white ring-1 ring-inset ring-indigo-400/20"
+                  href={item.href}
+                  className={`flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium text-white hover:bg-indigo-500/15 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-300 ${item.label === 'Dashboard' ? 'bg-indigo-500/15 ring-1 ring-inset ring-indigo-400/20' : ''}`}
                 >
                   <span aria-hidden="true" className="w-5 text-center text-lg text-indigo-300">{item.icon}</span>
                   {item.label}
